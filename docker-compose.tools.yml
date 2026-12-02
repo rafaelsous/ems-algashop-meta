@@ -293,9 +293,18 @@ services:
       CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 3
       CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 3
       KAFKA_HEAP_OPTS: -Xms256m -Xmx768m
+      # Configuração para o provedor de segredos do AWS
+      CONNECT_CONFIG_PROVIDERS: secretsmanager
+      CONNECT_CONFIG_PROVIDERS_SECRETSMANAGER_CLASS: com.amazonaws.kafka.config.providers.SecretsManagerConfigProvider
+      CONNECT_CONFIG_PROVIDERS_SECRETSMANAGER_PARAM_REGION: us-east-1
+      CONNECT_CONFIG_PROVIDERS_SECRETSMANAGER_PARAM_ENDPOINT: http://algashop-localstack:4566
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
     volumes:
       # SMT que converte o UUID binário do MongoDB (etc/kafka-connect/uuid-smt)
       - ./etc/kafka-connect/plugins/uuid-smt:/kafka/connect/uuid-smt:ro
+      # Provedor de configuração do AWS (etc/kafka-connect/aws-config-providers)
+      - ./etc/kafka-connect/plugins/aws-config-providers:/kafka/connect/aws-config-providers:ro
     deploy:
       resources:
         limits:
