@@ -12,6 +12,7 @@ MICROSERVICES=(
   ordering
   product-catalog
   service-registry
+  insights
 )
 
 APPS_GRADLE=(
