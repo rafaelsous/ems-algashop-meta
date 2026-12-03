@@ -67,3 +67,6 @@ name,type,value
 /config/algashop/notifications/mail/port,String,1025
 /config/algashop/notifications/mail/from,String,no-reply@algashop.local
 /config/algashop/notifications/jpa/show-sql,String,false
+/config/algashop/kafka-connect/ordering-database/hostname,String,algashop-postgres
+/config/algashop/kafka-connect/ordering-database/port,String,5432
+/config/algashop/kafka-connect/insights-database/connection-url,String,jdbc:postgresql://algashop-insights-postgres:5432/insights
